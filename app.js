@@ -20,6 +20,8 @@ app.use(express.json());
 
 app.use("/api/products", productRoutes);
 
-app.use("/health", (req, res) => res.sendStatus(200));
+app.use("/health", (req, res) => {
+  res.status(200).send({ status: "ok" });
+});
 
 app.listen(3000, () => console.log("Listening on port 3000"));
